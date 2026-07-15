@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cinzel", "Cinzel Decorative", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  
+  --color-brand-crimson: #991b1b;
+  --color-brand-blood: #7f1d1d;
+  --color-brand-dark: #050505;
+  --color-brand-gold: #b45309;
+}
+
+@layer utilities {
+  .glow-red {
+    text-shadow: 0 0 12px rgba(153, 27, 27, 0.4);
+  }
+  .glow-gold {
+    text-shadow: 0 0 10px rgba(180, 83, 9, 0.3);
+  }
+  .glow-border-red {
+    box-shadow: 0 0 20px rgba(153, 27, 27, 0.15);
+  }
+  .bg-parchment {
+    background-color: #080808;
+    background-image: radial-gradient(circle at 50% 50%, #0c0a09 0%, #050505 100%);
+  }
+}
+
+/* Custom scrollbar matching editorial layout */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border: 1px solid #2d2d2d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #991b1b;
+}
+
+/* Atmospheric subtle glows */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.2;
+    transform: scale(1.02);
+  }
+}
+
+.ambient-glow {
+  pointer-events: none;
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(153, 27, 27, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  animation: pulseGlow 12s infinite ease-in-out;
+}
+
+.ambient-gold-glow {
+  pointer-events: none;
+  position: absolute;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(180, 83, 9, 0.05) 0%, rgba(0, 0, 0, 0) 70%);
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  animation: pulseGlow 16s infinite ease-in-out reverse;
+}
+
+/* Editorial Keyhole Symbol */
+.keyhole {
+  width: 32px;
+  height: 64px;
+  background: #111;
+  position: relative;
+  border-radius: 50% 50% 0 0;
+  border: 1px solid #222;
+}
+.keyhole::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -8px;
+  width: 46px;
+  height: 32px;
+  background: #111;
+  border-left: 1px solid #222;
+  border-right: 1px solid #222;
+  border-bottom: 1px solid #222;
+  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+}
+
+

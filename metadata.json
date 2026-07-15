@@ -1,0 +1,6 @@
+{
+  "name": "Biblioteca do Diabo",
+  "description": "A chave de entrada para um acervo ocultista subterrâneo de 18GB de grimórios, gnose, hermetismo, demonologia, alquimia e tradições ocultas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
